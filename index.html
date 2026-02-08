@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Time tracking dashboard</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      body {
+        font-family: system-ui, "Segoe UI", "Open Sans", "Helvetica Neue";
+        display: flex;
+        gap: 50px;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: hsl(226, 43%, 10%);
+      }
+      .container {
+        display: grid;
+        width: 850px;
+        height: 420px;
+        background-color: hsl(226, 43%, 10%);
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 30px;
+      }
+      .left-box {
+        background-color: hsl(235, 46%, 20%);
+        height: 430px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 15px;
+      }
+      .jeremy {
+        background-color: hsl(246, 80%, 60%);
+        height: 280px;
+        width: 230px;
+        border-radius: 15px;
+        padding-left: 20px;
+      }
+      .mini-box {
+        margin-top: 40px;
+        height: 130px;
+        width: 240px;
+        display: flex;
+        align-items: start;
+        flex-direction: column;
+        background-color: hsl(235, 46%, 20%);
+        border-radius: 13px;
+        padding: 5px;
+        padding-top: 20px;
+        padding-left: 20px;
+        position: absolute;
+        z-index: 2;
+      }
+      .mini-box:hover {
+        filter: brightness(80%);
+      }
+      .box-1 {
+        background-color: hsl(15, 100%, 70%);
+        grid-row: 1/3;
+
+        grid-column: 1/2;
+        border-radius: 15px;
+        position: relative;
+        z-index: 0;
+      }
+      .box-2 {
+        background-color: hsl(195, 74%, 62%);
+        grid-row: 1/3;
+        grid-column: 2/3;
+        border-radius: 15px;
+        position: relative;
+      }
+      .box-3 {
+        background-color: hsl(348, 100%, 68%);
+        grid-row: 1/3;
+        grid-column: 3/4;
+        border-radius: 15px;
+        position: relative;
+      }
+      .box-4 {
+        background-color: hsl(145, 58%, 55%);
+        grid-row: 3/5;
+        grid-column: 1/2;
+        border-radius: 15px;
+        position: relative;
+      }
+      .box-5 {
+        background-color: hsl(264, 64%, 52%);
+        grid-row: 3/5;
+        grid-column: 2/3;
+        border-radius: 15px;
+        position: relative;
+      }
+      .box-6 {
+        background-color: hsl(43, 84%, 65%);
+        grid-row: 3/5;
+        grid-column: 3/4;
+        border-radius: 15px;
+        position: relative;
+      }
+      .photo {
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        border: 3px solid white;
+        margin-top: 30px;
+      }
+
+      .name {
+        font-size: 35px;
+        font-family: system-ui, "Segoe UI", "Open Sans", "Helvetica Neue";
+
+        color: white;
+      }
+      .heading {
+        line-height: 33px;
+      }
+      .ellip {
+        width: 18px;
+        height: 5px;
+        margin-left: 75px;
+      }
+      .work {
+        display: flex;
+        gap: 100px;
+      }
+      .work4 {
+        display: flex;
+        gap: 80px;
+      }
+      .work6 {
+        display: flex;
+        gap: 60px;
+      }
+      .hrs {
+        font-size: 40px;
+        color: white;
+      }
+
+      .mini-name {
+        margin-top: 2px;
+        text-align: 5px;
+      }
+      .time {
+        display: flex;
+        flex-direction: column;
+        padding-top: 12px;
+        gap: 10px;
+        padding-left: 20px;
+      }
+      .weekly,
+      .daily,
+      .monthly {
+        color: hsl(235, 45%, 61%);
+        font-size: 25px;
+      }
+      .weekly:hover,
+      .daily:hover,
+      .monthly:hover {
+        color: white;
+      }
+      .icons {
+        width: 52px;
+        height: 50px;
+        right: 10px;
+        position: absolute;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left-box">
+      <div class="jeremy">
+        <img class="photo" src="images/image-jeremy.png" alt="photo" />
+        <div class="heading">
+          <p style="color: rgb(184, 174, 174)">Report for</p>
+          <div class="name">
+            Jeremy<br />
+            Robson
+          </div>
+        </div>
+      </div>
+      <div class="time">
+        <span class="daily"> Daily</span>
+        <span class="weekly"> Weekly</span>
+        <span class="monthly"> Monthly</span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="box-1">
+        <img class="icons" src="images/icon-work.svg" />
+        <div class="mini-box">
+          <div class="work">
+            <span class="work" style="color: white">Work</span>
+            <img class="ellip" src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="mini-name">
+            <span class="hrs"> 32 hrs </span>
+            <p style="color: hsl(236, 100%, 87%)">Last Week - 36 hrs</p>
+          </div>
+        </div>
+      </div>
+      <div class="box-2">
+        <img class="icons" src="images/icon-play.svg" />
+        <div class="mini-box">
+          <div class="work">
+            <span class="work" style="color: white">Play</span>
+            <img class="ellip" src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="mini-name">
+            <span class="hrs"> 10 hrs </span>
+            <p style="color: hsl(236, 100%, 87%)">Last Week - 8 hrs</p>
+          </div>
+        </div>
+      </div>
+      <div class="box-3">
+        <img class="icons" src="images/icon-study.svg" />
+        <div class="mini-box">
+          <div class="work">
+            <span class="work" style="color: white">Study</span>
+            <img class="ellip" src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="mini-name">
+            <span class="hrs"> 4 hrs </span>
+            <p style="color: hsl(236, 100%, 87%)">Last Week - 7 hrs</p>
+          </div>
+        </div>
+      </div>
+      <div class="box-4">
+        <img class="icons" src="images/icon-exercise.svg" />
+        <div class="mini-box">
+          <div class="work4">
+            <span class="work" style="color: white">Exercise</span>
+            <img class="ellip" src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="mini-name">
+            <span class="hrs"> 4 hrs </span>
+            <p style="color: hsl(236, 100%, 87%)">Last Week - 5 hrs</p>
+          </div>
+        </div>
+      </div>
+      <div class="box-5">
+        <img class="icons" src="images/icon-social.svg" />
+        <div class="mini-box">
+          <div class="work">
+            <span class="work" style="color: white">Social</span>
+            <img class="ellip" src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="mini-name">
+            <span class="hrs"> 5 hrs </span>
+            <p style="color: hsl(236, 100%, 87%)">Last Week - 10 hrs</p>
+          </div>
+        </div>
+      </div>
+      <div class="box-6">
+        <img class="icons" src="images/icon-self-care.svg" />
+        <div class="mini-box">
+          <div class="work6">
+            <span class="work" style="color: white">Self Care</span>
+            <img class="ellip" src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="mini-name">
+            <span class="hrs"> 2 hrs </span>
+            <p style="color: hsl(236, 100%, 87%)">Last Week - 2 hrs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const dailyBtn = document.querySelector(".daily");
+      const weeklyBtn = document.querySelector(".weekly");
+      const monthlyBtn = document.querySelector(".monthly");
+      const URL = "./data.json";
+
+      async function updateDaily() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        var miniBoxes = document.querySelectorAll(".mini-box");
+
+        for (let i = 0; i < data.length; i++) {
+          const box = miniBoxes[i];
+          box.innerHTML = `
+                <div class="work6">
+                  <span class="work" style="color: white">${data[i].title}</span>
+                  <img class="ellip" src="images/icon-ellipsis.svg" />
+                </div>
+                <div class="mini-name">
+                  <span class="hrs"> ${data[i].timeframes.daily.current} hrs </span>
+                  <p style="color: hsl(236, 100%, 87%)">Yesterday - ${data[i].timeframes.daily.previous} hrs</p>
+                </div>
+             `;
+        }
+      }
+
+      dailyBtn.addEventListener("click", updateDaily);
+
+      async function updateWeekly() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        var miniBoxes = document.querySelectorAll(".mini-box");
+        for (let i = 0; i < data.length; i++) {
+          const box = miniBoxes[i];
+
+          box.innerHTML = `
+          <div class="work6">
+                  <span class="work" style="color: white">${data[i].title}</span>
+                  <img class="ellip" src="images/icon-ellipsis.svg" />
+                </div>
+                <div class="mini-name">
+                  <span class="hrs"> ${data[i].timeframes.weekly.current} hrs </span>
+                  <p style="color: hsl(236, 100%, 87%)">Last week - ${data[i].timeframes.weekly.previous} hrs</p>
+                </div>`;
+        }
+      }
+      weeklyBtn.addEventListener("click", updateWeekly);
+
+      async function updateMonthly() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        var miniBoxes = document.querySelectorAll(".mini-box");
+        for (let i = 0; i < data.length; i++) {
+          const box = miniBoxes[i];
+          box.innerHTML = `<div class="work6">
+                  <span class="work" style="color: white">${data[i].title}</span>
+                  <img class="ellip" src="images/icon-ellipsis.svg" />
+                </div>
+                <div class="mini-name">
+                  <span class="hrs"> ${data[i].timeframes.monthly.current} hrs </span>
+                  <p style="color: hsl(236, 100%, 87%)">Last month - ${data[i].timeframes.monthly.previous} hrs</p>
+                </div>`;
+        }
+      }
+
+      monthlyBtn.addEventListener("click", updateMonthly);
+    </script>
+  </body>
+</html>
